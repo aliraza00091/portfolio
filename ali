@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ali Raza — Web & Shopify Designer</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f0f0f;
+      --panel:#171717;
+      --muted:#bdbdbd;
+      --accent:#d9822c; /* orange/gold like image */
+      --card:#1b1b1b;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --maxWidth:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg,#0c0c0c 0%, #121212 100%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    /* Layout */
+    .wrap{
+      max-width:var(--maxWidth);
+      margin:28px auto;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:26px;
+      padding:24px;
+    }
+
+    /* Left panel (main) */
+    .panel{
+      background:var(--panel);
+      border-radius:var(--radius);
+      padding:36px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.45);
+      overflow:hidden;
+    }
+
+    /* Right column (sidebar) */
+    .sidebar{
+      background:var(--panel);
+      border-radius:var(--radius);
+      padding:24px;
+      height: calc(100% - 0px);
+      position:sticky;
+      top:28px;
+      align-self:start;
+    }
+
+    /* Header / nav */
+    header.topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:46px;
+      height:46px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent), #b85f00);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      color:#0b0b0b;
+      font-size:18px;
+      box-shadow:0 6px 12px rgba(217,130,44,0.12);
+    }
+    nav.topnav{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    nav.topnav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:500;
+      font-size:14px;
+      padding:8px;
+      border-radius:8px;
+    }
+    nav.topnav a.cta{
+      background:var(--accent);
+      color:#0b0b0b;
+      padding:9px 14px;
+      font-weight:700;
+    }
+
+    /* Hero */
+    .hero{
+      display:flex;
+      gap:22px;
+      align-items:center;
+      margin:8px 0 24px 0;
+      position:relative;
+    }
+    .hero-left{
+      flex:1;
+    }
+    h1{
+      margin:0 0 8px 0;
+      font-size:44px;
+      line-height:1.02;
+      font-weight:800;
+    }
+    h1 .name-stroke{
+      color:transparent;
+      -webkit-text-stroke: 1.5px var(--accent);
+      display:inline-block;
+      padding-left:6px;
+    }
+    p.lead{
+      color:var(--muted);
+      margin:12px 0 18px 0;
+      max-width:560px;
+    }
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:12px;
+    }
+    .btn{
+      background:var(--accent);
+      color:#0b0b0b;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      text-decoration:none;
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* avatar */
+    .hero-right{
+      width:220px;
+      text-align:center;
+      position:relative;
+      padding:8px;
+    }
+    .avatar-wrap{
+      width:220px;
+      height:220px;
+      border-radius:30px;
+      background:linear-gradient(180deg, rgba(217,130,44,0.06), rgba(0,0,0,0.0));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-left:auto;
+      margin-right:0;
+      position:relative;
+      overflow:visible;
+    }
+    .avatar{
+      width:170px;
+      height:170px;
+      border-radius:18px;
+      object-fit:cover;
+      border:6px solid rgba(0,0,0,0.5);
+      background: #222;
+    }
+    .avatar-arch{
+      position:absolute;
+      right: -14px;
+      top: 38px;
+      width:150px;
+      height:170px;
+      border-radius:28px;
+      border:6px solid rgba(217,130,44,0.13);
+      transform: translateX(12px);
+      z-index:-1;
+    }
+
+    /* Services */
+    .services{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+      margin-top:20px;
+    }
+    .service-card{
+      padding:18px;
+      background:var(--card);
+      border-radius:12px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .s-icon{
+      min-width:56px;
+      height:56px;
+      border-radius:12px;
+      background:rgba(217,130,44,0.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:var(--accent);
+      font-size:20px;
+    }
+    .service-title{font-weight:700}
+    .service-sub{color:var(--muted); font-size:13px}
+
+    /* Stats */
+    .stats{
+      display:flex;
+      gap:18px;
+      margin-top:18px;
+    }
+    .stat{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:12px 14px;
+      border-radius:10px;
+      min-width:120px;
+      text-align:center;
+    }
+    .stat .num{font-size:20px; font-weight:800; color:var(--accent)}
+    .stat .lbl{color:var(--muted); font-size:13px}
+
+    /* Skills & Experience */
+    .skills{
+      margin-top:30px;
+    }
+    .skills h3{margin-bottom:10px; color:var(--accent)}
+    .skill-row{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+      margin:8px 0;
+    }
+    .progress{
+      background:rgba(255,255,255,0.04);
+      height:10px;
+      border-radius:8px;
+      flex:1;
+      overflow:hidden;
+      margin-left:12px;
+    }
+    .progress > span{
+      display:block;
+      height:100%;
+      background:linear-gradient(90deg,var(--accent), #d88b3f);
+    }
+
+    /* Projects carousel */
+    .projects{
+      margin-top:28px;
+    }
+    .projects h3{color:var(--accent); margin-bottom:12px}
+    .proj-strip{
+      display:flex;
+      gap:14px;
+      overflow:hidden;
+      align-items:center;
+    }
+    .proj{
+      min-width:220px;
+      background:var(--card);
+      padding:10px;
+      border-radius:12px;
+    }
+    .proj img{width:100%; height:120px; object-fit:cover; border-radius:8px}
+
+    /* Reviews */
+    .reviews{
+      margin-top:24px;
+    }
+    .review-cards{
+      display:flex;
+      gap:12px;
+      overflow:hidden;
+    }
+    .review{
+      min-width:260px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:12px;
+      padding:14px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .review .who{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .who .pic{
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background:#222;
+    }
+    .stars{color: #ffd36b; font-weight:700}
+
+    /* Sidebar content */
+    .sidebar h3{margin-top:0; color:var(--accent)}
+    .contact-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .small{
+      font-size:13px;
+      color:var(--muted);
+    }
+    .contact-item{display:flex; gap:10px; align-items:center; margin:10px 0}
+
+    /* Testimonials slider dots */
+    .dots{display:flex; gap:6px; justify-content:center; margin-top:10px}
+    .dot{
+      width:8px;height:8px;border-radius:100%;
+      background:rgba(255,255,255,0.08);
+      cursor:pointer;
+    }
+    .dot.active{background:var(--accent)}
+
+    footer.sitefoot{
+      margin-top:18px;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      font-size:13px;
+    }
+
+    /* Responsive */
+    @media(max-width:1000px){
+      .wrap{grid-template-columns:1fr; padding:18px}
+      .sidebar{position:relative; top:0}
+      .hero{flex-direction:column-reverse; align-items:flex-start}
+      .hero-right{width:150px}
+      h1{font-size:36px}
+    }
+
+    @media(max-width:520px){
+      h1{font-size:28px}
+      .avatar{width:120px;height:120px}
+      .avatar-wrap{width:150px;height:150px}
+      .proj{min-width:180px}
+      .review{min-width:200px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- LEFT / MAIN -->
+    <div class="panel">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">AR</div>
+          <div>
+            <div style="font-weight:800">Ali Raza</div>
+            <div style="font-size:12px;color:var(--muted)">Shopify & Web Designer</div>
+          </div>
+        </div>
+
+        <nav class="topnav" aria-label="main nav">
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact" class="cta">Contact</a>
+        </nav>
+      </header>
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-left">
+          <h1>Hey there, <br/>I'm <span class="name-stroke">Ali Raza</span></h1>
+          <p class="lead">I'm a Shopify store designer and graphic designer building attractive, conversion-focused stores and brand visuals for businesses. I design clean, modern stores that sell.</p>
+
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Let's talk</a>
+            <a class="btn ghost" href="#projects">See work</a>
+          </div>
+
+          <div class="services" id="services">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+              <div style="font-weight:800;font-size:18px;color:var(--accent)">Services I Offer</div>
+              <div style="color:var(--muted);font-size:13px">Available for freelance & remote</div>
+            </div>
+
+            <div class="service-card" style="margin-top:12px">
+              <div class="s-icon">S</div>
+              <div>
+                <div class="service-title">Shopify Store Designing</div>
+                <div class="service-sub">Store setup, themes, custom Liquid, optimization</div>
+              </div>
+            </div>
+
+            <div class="service-card">
+              <div class="s-icon">G</div>
+              <div>
+                <div class="service-title">Graphic Designing</div>
+                <div class="service-sub">Banners, social posts, product images, logos</div>
+              </div>
+            </div>
+
+            <div class="service-card">
+              <div class="s-icon">O</div>
+              <div>
+                <div class="service-title">Other Services</div>
+                <div class="service-sub">Branding, UI design, basic SEO, performance tuning</div>
+              </div>
+            </div>
+
+            <div class="stats" role="list">
+              <div class="stat" role="listitem">
+                <div class="num">60+</div>
+                <div class="lbl">Projects</div>
+              </div>
+              <div class="stat" role="listitem">
+                <div class="num">20+</div>
+                <div class="lbl">Happy Clients</div>
+              </div>
+              <div class="stat" role="listitem">
+                <div class="num">5+</div>
+                <div class="lbl">Years Experience</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="skills">
+            <h3>Skill & Experience</h3>
+            <div class="skill-row">
+              <div style="min-width:140px">Shopify theme & Liquid</div>
+              <div class="progress" aria-hidden>
+                <span style="width:92%"></span>
+              </div>
+              <div style="min-width:40px;text-align:right">92%</div>
+            </div>
+            <div class="skill-row">
+              <div style="min-width:140px">UI / UX Design</div>
+              <div class="progress" aria-hidden>
+                <span style="width:86%"></span>
+              </div>
+              <div style="min-width:40px;text-align:right">86%</div>
+            </div>
+            <div class="skill-row">
+              <div style="min-width:140px">Graphic Design</div>
+              <div class="progress" aria-hidden>
+                <span style="width:90%"></span>
+              </div>
+              <div style="min-width:40px;text-align:right">90%</div>
+            </div>
+          </div>
+
+        </div> <!-- hero-left -->
+
+        <div class="hero-right" aria-hidden>
+          <div class="avatar-wrap">
+            <!-- Replace this src with real profile photo -->
+            <img class="avatar" src="https://via.placeholder.com/500x500.png?text=Ali+Raza" alt="Ali Raza">
+            <div class="avatar-arch"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="projects" id="projects">
+        <h3>My Latest Projects</h3>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px">Selected Shopify stores & UI projects</div>
+
+        <div class="proj-strip" id="projStrip">
+          <!-- Project 1 -->
+          <div class="proj">
+            <img src="https://via.placeholder.com/600x400.png?text=Project+1" alt="">
+            <div style="padding-top:8px;font-weight:700">Luxury Home Store</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Custom theme + product page optimization</div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="proj">
+            <img src="https://via.placeholder.com/600x400.png?text=Project+2" alt="">
+            <div style="padding-top:8px;font-weight:700">Gadget Shop</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">High converting product templates</div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="proj">
+            <img src="https://via.placeholder.com/600x400.png?text=Project+3" alt="">
+            <div style="padding-top:8px;font-weight:700">Beauty Brand</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Branding + store setup</div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="proj">
+            <img src="https://via.placeholder.com/600x400.png?text=Project+4" alt="">
+            <div style="padding-top:8px;font-weight:700">Clothing Ecom</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Mobile-first responsive theme</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Reviews -->
+      <section class="reviews" id="reviews">
+        <h3>What the best clients say</h3>
+        <div style="color:var(--muted);font-size:13px;margin-bottom:12px">Client testimonials & feedback</div>
+
+        <div class="review-cards" id="reviewsStrip" aria-live="polite">
+          <div class="review">
+            <div class="who">
+              <div class="pic" style="background-image:url('https://via.placeholder.com/80x80.png?text=U1');background-size:cover"></div>
+              <div>
+                <div style="font-weight:700">Sara Ahmed</div>
+                <div class="small">CEO, BrandCo</div>
+              </div>
+            </div>
+            <div style="color:var(--muted);font-size:14px">
+              "Ali designed our Shopify store and improved conversions. Fast, professional and reliable. Highly recommended!"
+            </div>
+            <div style="margin-top:10px"><span class="stars">★★★★★</span></div>
+          </div>
+
+          <div class="review">
+            <div class="who">
+              <div class="pic" style="background-image:url('https://via.placeholder.com/80x80.png?text=U2');background-size:cover"></div>
+              <div>
+                <div style="font-weight:700">Omar Khan</div>
+                <div class="small">Founder, GadgetHouse</div>
+              </div>
+            </div>
+            <div style="color:var(--muted);font-size:14px">
+              "Great work on the product pages and speed optimization. Communication was clear and the launch went smoothly."
+            </div>
+            <div style="margin-top:10px"><span class="stars">★★★★★</span></div>
+          </div>
+
+          <div class="review">
+            <div class="who">
+              <div class="pic" style="background-image:url('https://via.placeholder.com/80x80.png?text=U3');background-size:cover"></div>
+              <div>
+                <div style="font-weight:700">Maya Ali</div>
+                <div class="small">Marketing Head</div>
+              </div>
+            </div>
+            <div style="color:var(--muted);font-size:14px">
+              "Creative and detail oriented. Gave our site a modern look and improved product imagery for higher CTR."
+            </div>
+            <div style="margin-top:10px"><span class="stars">★★★★★</span></div>
+          </div>
+        </div>
+
+        <div class="dots" id="reviewDots" aria-hidden="true">
+          <div class="dot active" data-index="0"></div>
+          <div class="dot" data-index="1"></div>
+          <div class="dot" data-index="2"></div>
+        </div>
+
+      </section>
+
+      <footer style="margin-top:26px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.02);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div>
+            <div style="font-weight:800">Let's make something amazing</div>
+            <div class="small" style="margin-top:6px">Contact me to start your project — stores, design, or improvement.</div>
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center">
+            <a class="btn" href="#contact">Hire me</a>
+            <div class="small" style="text-align:right">
+              +92 308 3570959<br>
+              alirazawebcraft7@gmail.com
+            </div>
+          </div>
+        </div>
+      </footer>
+
+    </div> <!-- panel -->
+
+    <!-- RIGHT / SIDEBAR -->
+    <aside class="sidebar" id="contact">
+      <h3>Contact</h3>
+      <div class="contact-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:800">Ali Raza</div>
+            <div class="small">Shopify & Web Designer</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:800;color:var(--accent)">Available</div>
+            <div class="small">Freelance / Remote</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px" class="small">Call / WhatsApp</div>
+        <div class="contact-item" style="margin-top:6px">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(217,130,44,0.12);display:flex;align-items:center;justify-content:center;color:var(--accent)">📞</div>
+          <div style="font-weight:700">+92 308 3570959</div>
+        </div>
+
+        <div class="small" style="margin-top:6px">Email</div>
+        <div class="contact-item">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(217,130,44,0.12);display:flex;align-items:center;justify-content:center;color:var(--accent)">✉️</div>
+          <div style="font-weight:700">alirazawebcraft7@gmail.com</div>
+        </div>
+
+        <div style="margin-top:10px">
+          <a href="#" class="btn" style="display:inline-block;width:100%">Hire me</a>
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <h3>Experience</h3>
+        <div class="small" style="margin-top:6px">
+          Product Designer — 2023<br>
+          UI/UX Designer — 2021<br>
+          App Designer — 2019
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <h3>Skills</h3>
+        <div class="small" style="margin-top:6px">
+          Shopify Liquid • HTML • CSS • JS • Figma • Photoshop • Speed Optimization
+        </div>
+      </div>
+
+      <div style="margin-top:18px">
+        <h3>Quick Links</h3>
+        <div class="small" style="margin-top:6px; display:flex;flex-direction:column; gap:6px">
+          <a style="color:var(--muted);text-decoration:none" href="#projects">Projects</a>
+          <a style="color:var(--muted);text-decoration:none" href="#reviews">Reviews</a>
+          <a style="color:var(--muted);text-decoration:none" href="#contact">Contact</a>
+          <a style="color:var(--muted);text-decoration:none" href="#">Portfolio PDF</a>
+        </div>
+      </div>
+
+      <footer class="sitefoot">
+        <div>© 2025 Ali Raza</div>
+        <div style="color:var(--muted)">Made with ❤️</div>
+      </footer>
+
+    </aside>
+
+  </div> <!-- wrap -->
+
+  <script>
+    // Auto-scroll simple carousel for projects & reviews
+    (function(){
+      // Projects: scroll left automatically every 3.2s
+      const projStrip = document.getElementById('projStrip');
+      if(projStrip){
+        let pIndex = 0;
+        const projItems = projStrip.querySelectorAll('.proj');
+        setInterval(()=> {
+          pIndex = (pIndex + 1) % projItems.length;
+          const x = projItems[pIndex].offsetLeft - projStrip.offsetLeft;
+          projStrip.scrollTo({left: x - 8, behavior:'smooth'});
+        }, 3200);
+      }
+
+      // Reviews: manual dots + autoplay
+      const reviewsStrip = document.getElementById('reviewsStrip');
+      const dots = document.querySelectorAll('.dot');
+      let rIndex = 0;
+      function showReview(idx){
+        const item = reviewsStrip.children[idx];
+        if(!item) return;
+        const x = item.offsetLeft - reviewsStrip.offsetLeft;
+        reviewsStrip.scrollTo({left:x-8, behavior:'smooth'});
+        dots.forEach(d=>d.classList.remove('active'));
+        if(dots[idx]) dots[idx].classList.add('active');
+      }
+      dots.forEach(d=>{
+        d.addEventListener('click', (e)=>{
+          const i = Number(d.dataset.index);
+          rIndex = i;
+          showReview(i);
+        });
+      });
+      setInterval(()=>{
+        rIndex = (rIndex + 1) % reviewsStrip.children.length;
+        showReview(rIndex);
+      }, 4200);
+    })();
+  </script>
+
+</body>
+</html>
